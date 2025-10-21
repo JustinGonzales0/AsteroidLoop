@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://cry866ym2eeg1"]
+
+[ext_resource type="PackedScene" uid="uid://balg4kfseiid5" path="res://player/player.tscn" id="1_l1rk1"]
+[ext_resource type="Script" uid="uid://cmkgyp3leqvy2" path="res://game/game.gd" id="1_vasa2"]
+[ext_resource type="PackedScene" uid="uid://c2vfppp5lkb84" path="res://asteroid/asteriod.tscn" id="2_h7iqs"]
+[ext_resource type="PackedScene" uid="uid://d1ljxr5fgferq" path="res://evil_player/evil_player.tscn" id="3_4fuuu"]
+[ext_resource type="FontFile" uid="uid://45u3hyutcdax" path="res://Fonts/PixelOperator8-Bold.ttf" id="5_dxrkv"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_vasa2")
+asteroid_packed_scene = ExtResource("2_h7iqs")
+evil_player_scene = ExtResource("3_4fuuu")
+asteroid_speed_increase_factor = 0.0
+asteroid_spawn_count_increase_factor = 0.0
+
+[node name="Player" parent="." instance=ExtResource("1_l1rk1")]
+position = Vector2(800, -64)
+
+[node name="SpawnAsteroidTimer" type="Timer" parent="."]
+wait_time = 0.4
+autostart = true
+
+[node name="SpawnEvilPlayerTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="Time Label" type="Label" parent="."]
+z_index = 4
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 144.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("5_dxrkv")
+theme_override_font_sizes/font_size = 24
+text = "TIME: 0"
+
+[connection signal="died" from="Player" to="." method="_on_player_died"]
+[connection signal="timeout" from="SpawnAsteroidTimer" to="." method="_on_spawn_asteroid_timer_timeout"]
+[connection signal="timeout" from="SpawnEvilPlayerTimer" to="." method="_on_spawn_evil_player_timer_timeout"]
